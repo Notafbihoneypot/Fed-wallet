@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Turning on **Payment alerts** requests Android's notification permission on Android 13 and newer. **Android notification settings** opens VoidKey's system settings to let users grant permission or unblock the alert category, including if alerts were already enabled before updating.
+
 ## 0.11.15 watch test build (branch `claude/pinetime-watch`): payment alerts actually fire
 
 Host-tested (Kotlin compile, Android unit tests). Not yet confirmed on a phone or watch.

@@ -1,5 +1,13 @@
 package app.independentwallet.android
 
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -10,6 +18,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -108,11 +119,30 @@ import app.independentwallet.bindings.KeyWalletMode
 /** Opt-in watch and phone alerts. Wording is fixed and never includes an amount. */
 @Composable private fun PaymentAlertSettings(vm:OfflineWalletViewModel){
     var enabled by remember{mutableStateOf(vm.paymentAlertsEnabled())}
+    val context = LocalContext.current
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     Text("Payment alerts",style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.SemiBold)
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
         Text("Notify when a payment arrives or confirms",Modifier.weight(1f))
-        Switch(enabled,{enabled=it;vm.setPaymentAlerts(it)})
+        Switch(
+            checked = enabled,
+            onCheckedChange = { checked ->
+                enabled = checked
+                vm.setPaymentAlerts(checked)
+                if (checked && Build.VERSION.SDK_INT >= 33 &&
+                    context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                ) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            },
+            modifier = Modifier.semantics { contentDescription = "Payment alerts" },
+        )
     }
     Text("Alerts say only \"Payment received\" or \"Payment confirmed\", never an amount or address, and stay off the lock screen. They arrive only while the wallet is syncing. "+
         "To see them on a watch, allow VoidKey notifications in Gadgetbridge (PineTime) or Galaxy Wearable (Samsung).",style=MaterialTheme.typography.bodySmall)
+    if (enabled) {
+        Text("Android must also allow VoidKey notifications and the Payment alerts category.", style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = {
+            context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
+        }) { Text("Android notification settings") }
+    }
 }
