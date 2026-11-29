@@ -13,8 +13,8 @@ android {
         applicationId = "app.independentwallet.android.syncpreview2"
         minSdk = 28
         targetSdk = 36
-        versionCode = 33
-        versionName = "0.11.15-preview2-candidate"
+        versionCode = 34
+        versionName = "0.11.16-preview2-candidate"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
