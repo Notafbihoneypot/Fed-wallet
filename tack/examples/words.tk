@@ -1,0 +1,44 @@
+# Counts words in this very file, most common first.
+struct Count
+    word: str
+    n: int
+
+fn is_letter(c: byte) = (c >= 97 and c <= 122) or (c >= 65 and c <= 90)
+
+fn split_words(text)
+    words: [str] = []
+    word = ""
+    for c in text
+        if is_letter(c)
+            word += chr(c)
+        elif len(word) > 0
+            words.push(word)
+            word = ""
+    if len(word) > 0
+        words.push(word)
+    return words
+
+fn count(words)
+    counts: [Count] = []
+    for w in words
+        found = false
+        for i in 0..len(counts)
+            if counts[i].word == w
+                counts[i].n += 1
+                found = true
+                break
+        if not found
+            counts.push(Count(w, 1))
+    return counts
+
+fn sort(mut counts: [Count])
+    for i in 1..len(counts)
+        j = i
+        while j > 0 and counts[j].n > counts[j - 1].n
+            counts.swap(j, j - 1)
+            j -= 1
+
+counts = count(split_words("the cat and the dog and the bird"))
+counts.sort()
+for c in counts
+    print("{c.n}  {c.word}")

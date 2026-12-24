@@ -1,0 +1,23 @@
+fn make(n)
+    m = [[0.0] * n] * n
+    for i in 0..n
+        for j in 0..n
+            m[i][j] = float(i * j % 7) + 0.5
+    return m
+
+fn multiply(a, b)
+    n = len(a)
+    c = [[0.0] * n] * n
+    for i in 0..n
+        for k in 0..n
+            x = a[i][k]
+            for j in 0..n
+                c[i][j] += x * b[k][j]
+    return c
+
+c = multiply(make(1000), make(1000))
+total = 0.0
+for row in c
+    for x in row
+        total += x
+print(total)

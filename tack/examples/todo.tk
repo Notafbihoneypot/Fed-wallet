@@ -1,0 +1,35 @@
+# Structs, lists and functions that change what they're given.
+struct Task
+    title: str
+    done: bool
+
+struct Todo
+    owner: str
+    tasks: [Task]
+
+fn add(mut todo, title)
+    todo.tasks.push(Task(title, false))
+
+fn finish(mut todo, title)
+    for i in 0..len(todo.tasks)
+        if todo.tasks[i].title == title
+            todo.tasks[i].done = true
+
+fn remaining(todo)
+    n = 0
+    for task in todo.tasks
+        if not task.done
+            n += 1
+    return n
+
+todo = Todo("Sam", [])
+todo.add("write a compiler")
+todo.add("make tea")
+todo.finish("make tea")
+
+for task in todo.tasks
+    mark = " "
+    if task.done
+        mark = "x"
+    print("[{mark}] {task.title}")
+print("{todo.owner} has {todo.remaining()} left")

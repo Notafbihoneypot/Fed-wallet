@@ -1,0 +1,5 @@
+# No main function, no imports, no type names needed.
+fn greet(name) = "Hello, {name}!"
+
+for name in ["Ada", "Linus", "Grace"]
+    print(greet(name))

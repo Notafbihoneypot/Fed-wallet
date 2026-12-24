@@ -1,0 +1,27 @@
+6765 3 b 1.5
+[1, 2, 3] [1, 2, 3, 4] [1, 2, 3, 99] true true
+xxxx3xxxx3 10 true true
+Node(name: "root", kids: [Node(name: "k", kids: []), Node(name: "q\n\"", kids: [Node(name: "z", kids: [])])]) 3
+z Node(name: "root", kids: [Node(name: "q\n\"", kids: [Node(name: "changed", kids: [])]), Node(name: "q\n\"", kids: [Node(name: "q\n\"", kids: [Node(name: "changed", kids: [])]), Node(name: "q\n\"", kids: [Node(name: "changed", kids: [])])])])
+3 6 6
+1023
+down 10
+down 7
+down 4
+down 1
+up 0
+up 6
+one ["a", "bb"] ["a", "a"]
+[1.0, 2.5, 1e+100, 0.1] true [true, false] 3 -3 -1 1.5
+1024 15 5 9 -1 255 1000000 true
+P(x: 3.0, y: 3.0) 5.0 true
+[0, 255, 7] 256 98 el [2, 3] ababab
+[[0, 0, 5], [0, 0, 5]] 2
+43 2.5 3 3.0 12! 4 2.5 2.0 1024.0
+a ["c", "b"] b!c []
+[["q"], ["q"], ["q", "r"]]
+loop 3
+loop 4
+brace { nested 5 } ?? é true 
+6 6000000 A
+-9223372036854775808

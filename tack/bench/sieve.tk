@@ -1,0 +1,11 @@
+n = 100_000_000
+composite = [false] * (n + 1)
+count = 0
+for i in 2..n + 1
+    if composite[i] continue
+    count += 1
+    j = i * i
+    while j <= n
+        composite[j] = true
+        j += i
+print(count)

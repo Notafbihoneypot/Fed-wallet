@@ -1,0 +1,53 @@
+struct Body
+    x: float
+    y: float
+    z: float
+    vx: float
+    vy: float
+    vz: float
+    mass: float
+
+fn advance(mut bodies: [Body], dt)
+    n = len(bodies)
+    for i in 0..n
+        for j in i + 1..n
+            dx = bodies[i].x - bodies[j].x
+            dy = bodies[i].y - bodies[j].y
+            dz = bodies[i].z - bodies[j].z
+            d2 = dx * dx + dy * dy + dz * dz
+            mag = dt / (d2 * sqrt(d2))
+            mi = bodies[i].mass * mag
+            mj = bodies[j].mass * mag
+            bodies[i].vx -= dx * mj
+            bodies[i].vy -= dy * mj
+            bodies[i].vz -= dz * mj
+            bodies[j].vx += dx * mi
+            bodies[j].vy += dy * mi
+            bodies[j].vz += dz * mi
+    for i in 0..n
+        bodies[i].x += dt * bodies[i].vx
+        bodies[i].y += dt * bodies[i].vy
+        bodies[i].z += dt * bodies[i].vz
+
+fn energy(bodies)
+    e = 0.0
+    for i in 0..len(bodies)
+        b = bodies[i]
+        e += 0.5 * b.mass * (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz)
+        for j in i + 1..len(bodies)
+            dx = b.x - bodies[j].x
+            dy = b.y - bodies[j].y
+            dz = b.z - bodies[j].z
+            e -= b.mass * bodies[j].mass / sqrt(dx * dx + dy * dy + dz * dz)
+    return e
+
+bodies = [
+    Body(0, 0, 0, 0, 0, 0, 39.5),
+    Body(4.84, -1.16, -0.10, 0.60, 2.81, -0.02, 0.037),
+    Body(8.34, 4.12, -0.40, -1.01, 1.82, 0.008, 0.011),
+    Body(12.89, -15.11, -0.22, 1.08, 0.86, -0.01, 0.0017),
+    Body(15.37, -25.9, 0.179, 0.979, 0.594, -0.034, 0.002),
+]
+for i in 0..20_000_000
+    advance(bodies, 0.001)
+print(energy(bodies))
